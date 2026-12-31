@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Little Universe Made Just For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+body{margin:0;padding:0;background:#0a0a1c;color:#fff;font-family:'Roboto',sans-serif;overflow-x:hidden;scroll-behavior:smooth;}
+h1,h2,h3{font-family:'Monoton',cursive;font-weight:400;letter-spacing:1px;}
+button{cursor:pointer;background:#ff4b88;color:#fff;border:none;padding:12px 24px;font-size:1rem;border-radius:30px;transition:background .3s,transform .2s;}
+button:hover{background:#e03873;transform:translateY(-2px);}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2rem;text-align:center;position:relative;opacity:1;transition:opacity .6s ease;}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:0;}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:star-flicker 4s infinite;}
+@keyframes star-flicker{0%,100%{opacity:.5;}50%{opacity:1;}}
+.heart{position:fixed;font-size:2rem;pointer-events:none;z-index:5;animation:float 6s ease-out forwards;}
+@keyframes float{0%{opacity:0;transform:translateY(0) scale(.6);}20%{opacity:.9;}100%{opacity:0;transform:translateY(-180px) scale(1.3);}}
+.cloud{position:absolute;background:rgba(255,255,255,.08);border-radius:50px;filter:blur(8px);padding:2.4rem 3rem;animation:cloudDrift 8s ease-in-out infinite alternate;max-width:90vw;}
+@keyframes cloudDrift{from{transform:translateX(-40px);}to{transform:translateX(40px);}}
+.cloud .text{font-size:clamp(1.6rem,5vw,3.6rem);color:#ffe9b0;text-shadow:2px 2px 10px rgba(0,0,0,.7);font-family:'Monoton',cursive;line-height:1.2;}
+
+.envelope{width:min(320px,86vw);height:220px;background:linear-gradient(135deg,#2a2a3e,#3a2a44);position:relative;cursor:pointer;border-radius:10px;box-shadow:0 12px 40px rgba(255,60,130,.25);}
+.envelope .flap{position:absolute;top:0;left:0;width:100%;height:50%;background:#3a2a44;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;z-index:3;}
+.envelope.open .flap{transform:rotateX(-180deg) translateY(-2px);}
+.envelope .letter{position:absolute;inset:0;background:#1b1b2e;color:#fff;padding:22px;font-size:.95rem;line-height:1.55;opacity:0;transition:opacity .6s ease .3s;overflow:auto;border-radius:10px;text-align:left;z-index:2;}
+.envelope.open .letter{opacity:1;}
+.letter p{margin:0 0 12px;}
+.envelope .hint{position:absolute;bottom:-38px;left:0;width:100%;text-align:center;font-size:.85rem;color:#ff9ac0;z-index:4;}
+.envelope.open .hint{opacity:0;}
+
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:1100px;}
+.memory-card{width:210px;height:270px;background:rgba(255,255,255,.05);border-radius:14px;overflow:hidden;transition:transform .35s,box-shadow .35s;border:1px solid rgba(255,255,255,.08);}
+.memory-card:hover{transform:scale(1.04) rotate(-1deg);box-shadow:0 0 26px rgba(255,90,150,.35);}
+.memory-card img{width:100%;height:190px;object-fit:cover;display:block;}
+.memory-card .caption{padding:10px;font-size:.9rem;text-align:center;color:#ffd9e6;}
+
+.reasons-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px;}
+.reason-btn{background:rgba(255,75,136,.14);border:1px solid rgba(255,75,136,.5);border-radius:20px;padding:10px 16px;font-size:.95rem;margin:0;color:#fff;}
+.reason-btn.active{background:#ff4b88;border-color:#ff4b88;}
+.reason-text{width:min(560px,86vw);margin:18px auto 0;font-size:1.05rem;line-height:1.6;color:#ffd9e6;min-height:1.5em;font-style:italic;}
+
+#countdown p#timer{font-size:2.2rem;letter-spacing:3px;font-weight:700;}
+#music-toggle{position:fixed;top:18px;right:18px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);color:#fff;padding:0;border-radius:50%;cursor:pointer;font-size:1rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;z-index:50;}
+#music-toggle:hover{background:rgba(255,75,136,.6);}
+.fade-in{animation:fadeIn .8s ease both;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+<button id="music-toggle" title="toggle music">♪</button>
+<div class="stars"></div>
+
+<!-- ============ INTRO ============ -->
+<section id="intro">
+  <h1>Heyyyyy my favourite person ❤️</h1>
+  <p>I made a little something for you...</p>
+  <button id="open-btn">Open your little surprise 💗</button>
+</section>
+
+<!-- ============ CLOUD ============ -->
+<section id="cloud" style="display:none;">
+  <div class="cloud">
+    <div class="text">LOVE U MY JANUUUUUU ❤️</div>
+  </div>
+</section>
+
+<!-- ============ LETTER ============ -->
+<section id="letter" style="display:none;">
+  <h2>A letter for you</h2>
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="letter">
+      <p><b>My Januuuuu ❤️</b></p>
+      <p>I don't know how to explain how special you are to me, but I know one thing: having you in my life has made so many ordinary moments feel extraordinary.</p>
+      <p>This is our first New Year together, and honestly, I couldn't have asked for a more beautiful person to share these moments with.</p>
+      <p>I don't need a perfect year. I just want more memories with you, more silly conversations, more laughter, more little fights that end in love, and countless reasons to smile together.</p>
+      <p>Thank you for being you. Thank you for being my favourite notification, my happiness, and my most special person.</p>
+      <p>I hope 2027 brings us closer, makes our bond stronger, and gives us memories we'll talk about for years.</p>
+      <p>I LOVE YOU SO MUCHHHH, MY JANUUUUUU. ❤️</p>
+      <p>Yours, always. 💗</p>
+    </div>
+  </div>
+  <div class="hint">tap the envelope 💌</div>
+</section>
+
+<!-- ============ MEMORIES ============ -->
+<section id="memories" style="display:none;">
+  <h2>Little moments, endless feelings...</h2>
+  <div class="cards" id="memory-cards"></div>
+</section>
+
+<!-- ============ REASONS ============ -->
+<section id="reasons" style="display:none;">
+  <h2>The Reasons I Love You</h2>
+  <div class="reasons-grid" id="reasons-grid"></div>
+  <div class="reason-text" id="reason-text"></div>
+</section>
+
+<!-- ============ COUNTDOWN ============ -->
+<section id="countdown" style="display:none;">
+  <h2>365 new days, 365 new chances to love you.</h2>
+  <p>HAPPY NEW YEAR 2027, MY LOVE ❤️</p>
+  <p id="timer">00:00:00</p>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section id="final" style="display:none;">
+  <h1>Out of all the people in this world, I'm so glad I found YOU.</h1>
+  <p>Here's to our first New Year together, and hopefully countless more. ❤️</p>
+  <h2>LOVE YOU FOREVERRRR, MY JANUUUUUUU! 💋</h2>
+</section>
+
+<audio id="bg-music" src="music.mp3" preload="auto" loop></audio>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ---------- stars ---------- */
+  const starsWrap = document.querySelector('.stars');
+  for (let i = 0; i < 150; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = (-Math.random() * 4) + 's';
+    starsWrap.appendChild(s);
+  }
+
+  /* ---------- helpers ---------- */
+  const show = (id) => {
+    const el = document.getElementById(id);
+    el.style.display = 'flex';
+    el.classList.add('fade-in');
+  };
+
+  /* ---------- intro ---------- */
+  document.getElementById('open-btn').addEventListener('click', () => {
+    const intro = document.getElementById('intro');
+    intro.style.opacity = '0';
+    setTimeout(() => {
+      intro.style.display = 'none';
+      heartsBurst();
+      show('cloud');
+      setTimeout(() => { startMusic(); }, 300);
+      setTimeout(() => show('letter'), 1800);
+    }, 700);
+  });
+
+  function heartsBurst() {
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement('span');
+      h.className = 'heart';
+      h.textContent = '❤️';
+      h.style.left = (Math.random() * 90 + 5) + '%';
+      h.style.top = (Math.random() * 40 + 40) + '%';
+      h.style.animationDelay = (Math.random() * 1.2) + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 8000);
+    }
+  }
+
+  /* ---------- envelope ---------- */
+  document.getElementById('envelope').addEventListener('click', function () {
+    this.classList.add('open');
+    setTimeout(() => show('memories'), 1400);
+  });
+
+  /* ---------- memories (photos) ---------- */
+  /* Put your 5 photos in a folder called "photos" next to this file,
+     named photo1.jpg .. photo5.jpg (or edit the list below). */
+  const photos = [
+    { src: 'photo1.jpg', caption: 'My favourite person.' },
+    { src: 'photo2.jpg', caption: 'My favourite headache. 😂' },
+    { src: 'photo3.jpg', caption: 'My safest place.' },
+    { src: 'photo4.jpg', caption: 'My daily dose of happiness.' },
+    { src: 'photo5.jpg', caption: 'My forever notification.' }
+  ];
+  const cards = document.getElementById('memory-cards');
+  photos.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'memory-card';
+    card.style.animationDelay = (i * 0.12) + 's';
+    card.classList.add('fade-in');
+    const img = document.createElement('img');
+    img.src = p.src;
+    img.alt = p.caption;
+    img.onerror = function () {
+      // graceful fallback if a photo is missing
+      this.src = 'https://placehold.co/420x380/2a2a3e/ff9ac0?text=%E2%9D%A4';
+    };
+    const cap = document.createElement('div');
+    cap.className = 'caption';
+    cap.textContent = p.caption;
+    card.appendChild(img);
+    card.appendChild(cap);
+    cards.appendChild(card);
+  });
+
+  /* ---------- reasons ---------- */
+  const reasons = [
+    'Because your smile makes my day.',
+    'Because even ordinary conversations with you feel special.',
+    'Because I can be completely myself around you.',
+    'Because you make distance and difficult days feel easier.',
+    'Because you’re simply YOU.'
+  ];
+  const grid = document.getElementById('reasons-grid');
+  const reasonText = document.getElementById('reason-text');
+  reasons.forEach((r, i) => {
+    const b = document.createElement('button');
+    b.className = 'reason-btn';
+    b.textContent = 'Reason ' + (i + 1);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.reason-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      reasonText.textContent = r;
+    });
+    grid.appendChild(b);
+  });
+
+  /* ---------- countdown ---------- */
+  function updateCountdown() {
+    const now = new Date();
+    const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0); // next Jan 1
+    const diff = target - now;
+    if (diff <= 0) {
+      document.getElementById('countdown').style.display = 'none';
+      show('final');
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const p = n => (n < 10 ? '0' : '') + n;
+    document.getElementById('timer').textContent = d + 'd ' + p(h) + ':' + p(m) + ':' + p(s);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ---------- music ---------- */
+  const music = document.getElementById('bg-music');
+  const toggle = document.getElementById('music-toggle');
+  let playing = false;
+
+  function startMusic() {
+    music.volume = 0.55;
+    music.play().then(() => { playing = true; toggle.textContent = '❚❚'; })
+      .catch(() => { playing = false; toggle.textContent = '♪'; });
+  }
+  toggle.addEventListener('click', () => {
+    if (music.paused) {
+      music.play().then(() => { playing = true; toggle.textContent = '❚❚'; });
+    } else {
+      music.pause();
+      playing = false;
+      toggle.textContent = '♪';
+    }
+  });
+
+  /* ---------- sequential reveals ---------- */
+  // reasons + countdown appear after the memories are seen
+  setTimeout(() => show('reasons'), 9000);
+  setTimeout(() => show('countdown'), 12000);
+});
+</script>
+</body>
+</html>
